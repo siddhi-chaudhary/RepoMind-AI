@@ -1,0 +1,225 @@
+erDiagram
+  users {
+    bigint id PK
+    datetime created_at
+    varchar email
+    varchar full_name
+    varchar password_hash
+    int session_version
+    datetime updated_at
+  }
+  github_integrations {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    varchar github_login
+    varchar encrypted_token
+    varchar scopes
+  }
+  user_settings {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    bigint default_repository_id
+    varchar default_branch
+    varchar languages
+    varchar min_severity
+    varchar search_mode
+    boolean use_ai_review
+  }
+  repositories {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    varchar owner
+    varchar name
+    varchar description
+    varchar html_url
+    boolean private_repo
+    varchar default_branch
+    varchar selected_branch
+    varchar languages_json
+    datetime remote_updated_at
+    varchar index_status
+    varchar last_indexed_commit
+    datetime last_indexed_at
+    varchar index_error
+    varchar embedding_model
+  }
+  repository_branches {
+    bigint id PK
+    datetime created_at
+    bigint repository_id FK
+    varchar name
+    varchar head_sha
+  }
+  repository_revisions {
+    bigint id PK
+    datetime created_at
+    bigint repository_id FK
+    varchar branch
+    varchar commit_sha
+    int file_count
+    int chunk_count
+    int skipped_count
+  }
+  repository_files {
+    bigint id PK
+    datetime created_at
+    bigint repository_id FK
+    varchar path
+    varchar path_hash
+    varchar language
+    varchar blob_sha
+    varchar commit_sha
+    bigint size_bytes
+    int line_count
+    varchar package_name
+    mediumtext imports
+    mediumtext symbols
+    mediumtext content
+  }
+  code_chunks {
+    bigint id PK
+    datetime created_at
+    bigint repository_id FK
+    bigint file_id FK
+    varchar file_path
+    varchar language
+    mediumtext content
+    int start_line
+    int end_line
+    varchar symbol_name
+    varchar commit_sha
+    mediumblob embedding
+    varchar embedding_model
+  }
+  indexing_jobs {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    bigint repository_id FK
+    varchar branch
+    varchar status
+    int progress
+    int attempts
+    varchar message
+    boolean cancel_requested
+    varchar active_key
+    datetime finished_at
+  }
+  conversations {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    bigint repository_id FK
+    varchar title
+  }
+  messages {
+    bigint id PK
+    datetime created_at
+    bigint conversation_id FK
+    varchar role
+    mediumtext content
+    mediumtext citations_json
+  }
+  search_history {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    bigint repository_id FK
+    varchar query_text
+    varchar mode
+    int result_count
+  }
+  code_reviews {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    bigint repository_id FK
+    varchar scope
+    varchar target
+    varchar branch
+    varchar commit_sha
+    varchar status
+    int progress
+    varchar message
+    boolean use_ai
+    boolean cancel_requested
+    varchar active_key
+    int files_reviewed
+    int finding_count
+    datetime finished_at
+  }
+  review_files {
+    bigint id PK
+    datetime created_at
+    bigint review_id FK
+    varchar path
+    mediumtext content
+  }
+  review_findings {
+    bigint id PK
+    datetime created_at
+    bigint review_id FK
+    varchar title
+    varchar severity
+    varchar category
+    varchar file_path
+    int start_line
+    int end_line
+    mediumtext explanation
+    mediumtext reasoning
+    mediumtext impact
+    mediumtext recommendation
+    mediumtext original_code
+    mediumtext suggested_code
+    double confidence
+    varchar detection_source
+    varchar verification
+    varchar rule_id
+    varchar fingerprint
+  }
+  review_comparisons {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    bigint base_review_id FK
+    bigint head_review_id FK
+    int introduced_count
+    int persisting_count
+    int resolved_count
+    int not_reassessed_count
+  }
+  notifications {
+    bigint id PK
+    datetime created_at
+    bigint user_id FK
+    varchar message
+    varchar link
+    boolean read_flag
+  }
+  users ||--o{ github_integrations : "user_id"
+  users ||--o{ user_settings : "user_id"
+  users ||--o{ repositories : "user_id"
+  repositories ||--o{ repository_branches : "repository_id"
+  repositories ||--o{ repository_revisions : "repository_id"
+  repositories ||--o{ repository_files : "repository_id"
+  repositories ||--o{ code_chunks : "repository_id"
+  repository_files ||--o{ code_chunks : "file_id"
+  users ||--o{ indexing_jobs : "user_id"
+  repositories ||--o{ indexing_jobs : "repository_id"
+  users ||--o{ conversations : "user_id"
+  repositories ||--o{ conversations : "repository_id"
+  conversations ||--o{ messages : "conversation_id"
+  users ||--o{ search_history : "user_id"
+  repositories ||--o{ search_history : "repository_id"
+  users ||--o{ code_reviews : "user_id"
+  repositories ||--o{ code_reviews : "repository_id"
+  code_reviews ||--o{ review_files : "review_id"
+  code_reviews ||--o{ review_findings : "review_id"
+  users ||--o{ review_comparisons : "user_id"
+  code_reviews ||--o{ review_comparisons : "base_review_id"
+  code_reviews ||--o{ review_comparisons : "head_review_id"
+  users ||--o{ notifications : "user_id"
+  repositories |o--o{ user_settings : "default_repository_id"

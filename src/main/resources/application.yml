@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: repomind-ai
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/repomind?createDatabaseIfNotExist=true}
+    username: root
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # the schema is owned by Flyway
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      timeout: ${SESSION_TIMEOUT:30m}
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+
+repomind:
+  encryption-key: ${ENCRYPTION_KEY:}
+  github:
+    client-id: ${GITHUB_CLIENT_ID:}
+    client-secret: ${GITHUB_CLIENT_SECRET:}
+    redirect-uri: ${GITHUB_REDIRECT_URI:http://localhost:8080/api/github/callback}
+  ai:
+    api-key: ${AI_API_KEY:}
+    base-url: ${AI_BASE_URL:https://api.openai.com}
+    chat-model: ${AI_CHAT_MODEL:gpt-4o-mini}
+    embedding-api-key: ${EMBEDDING_API_KEY:}
+    embedding-base-url: ${EMBEDDING_BASE_URL:https://api.openai.com}
+    embedding-model: ${EMBEDDING_MODEL:text-embedding-3-small}
+  limits:
+    max-files: 1500
+    max-file-bytes: 300000
+    max-total-bytes: 25000000
+    max-review-files: 300
+    max-ai-review-files: 12
+    job-timeout-seconds: 900
+  search:
+    rrf-k: 60
+    lexical-weight: 1.0
+    semantic-weight: 1.0
+    candidates: 50
+    bm25-k1: 1.2
+    bm25-b: 0.75
+    min-similarity: 0.2

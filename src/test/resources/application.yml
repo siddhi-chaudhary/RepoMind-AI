@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:repomind;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+repomind:
+  encryption-key: ""
+  github: { client-id: "", client-secret: "", redirect-uri: "http://localhost:8080/api/github/callback" }
+  ai: { api-key: "", base-url: "http://localhost:1", chat-model: test-chat, embedding-api-key: "", embedding-base-url: "http://localhost:1", embedding-model: test-embedding }
+  limits: { max-files: 100, max-file-bytes: 100000, max-total-bytes: 1000000, max-review-files: 50, max-ai-review-files: 3, job-timeout-seconds: 60 }
+  search: { rrf-k: 60, lexical-weight: 1.0, semantic-weight: 1.0, candidates: 50, bm25-k1: 1.2, bm25-b: 0.75, min-similarity: 0.2 }

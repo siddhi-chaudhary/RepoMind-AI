@@ -1,0 +1,575 @@
+{
+  "info": {
+    "name": "RepoMind AI",
+    "description": "Run GET /api/auth/csrf first, and again after login or logout. Cookies are kept by Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "fileId",
+      "value": "1"
+    },
+    {
+      "key": "jobId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/auth/csrf",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('csrf', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/auth/register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"password\": \"password123\",\n  \"confirmPassword\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/auth/login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"asha@example.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/account",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/account"
+      }
+    },
+    {
+      "name": "PUT /api/account",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/account",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Asha R\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT /api/account/password",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/account/password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"password123\",\n  \"newPassword\": \"password456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/settings/preferences",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/settings/preferences"
+      }
+    },
+    {
+      "name": "PUT /api/settings/preferences",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/settings/preferences",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"defaultRepositoryId\": null,\n  \"defaultBranch\": \"\",\n  \"languages\": \"JAVA\",\n  \"minSeverity\": \"LOW\",\n  \"searchMode\": \"HYBRID\",\n  \"useAiReview\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/settings/ai",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/settings/ai"
+      }
+    },
+    {
+      "name": "GET /api/dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/dashboard"
+      }
+    },
+    {
+      "name": "GET /api/conversations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/conversations?repositoryId=1"
+      }
+    },
+    {
+      "name": "POST /api/conversations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/conversations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repositoryId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/conversations/{id}/messages",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/conversations/{{id}}/messages"
+      }
+    },
+    {
+      "name": "POST /api/conversations/{id}/messages",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/conversations/{{id}}/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How does the greeting endpoint work?\",\n  \"fileId\": null\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/github/status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/github/status"
+      }
+    },
+    {
+      "name": "POST /api/github/connect",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/github/connect"
+      }
+    },
+    {
+      "name": "GET /api/github/callback",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/github/callback"
+      }
+    },
+    {
+      "name": "GET /api/github/repositories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/github/repositories"
+      }
+    },
+    {
+      "name": "GET /api/repositories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/repositories"
+      }
+    },
+    {
+      "name": "POST /api/repositories",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/repositories",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://github.com/spring-guides/gs-rest-service\",\n  \"branch\": \"\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/repositories/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/repositories/{{id}}"
+      }
+    },
+    {
+      "name": "POST /api/repositories/{id}/refresh",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/repositories/{{id}}/refresh"
+      }
+    },
+    {
+      "name": "PUT /api/repositories/{id}/branch",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/repositories/{{id}}/branch",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"branch\": \"main\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/repositories/{id}/branches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/repositories/{{id}}/branches"
+      }
+    },
+    {
+      "name": "GET /api/repositories/{id}/revisions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/repositories/{{id}}/revisions"
+      }
+    },
+    {
+      "name": "GET /api/repositories/{id}/files",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/repositories/{{id}}/files"
+      }
+    },
+    {
+      "name": "GET /api/repositories/{id}/files/{fileId}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/repositories/{{id}}/files/{{fileId}}"
+      }
+    },
+    {
+      "name": "POST /api/repositories/{id}/index",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/repositories/{{id}}/index"
+      }
+    },
+    {
+      "name": "POST /api/jobs/{jobId}/cancel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/jobs/{{jobId}}/cancel"
+      }
+    },
+    {
+      "name": "POST /api/search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/search",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repositoryId\": 1,\n  \"query\": \"greeting controller\",\n  \"mode\": \"HYBRID\",\n  \"language\": \"\",\n  \"path\": \"\",\n  \"limit\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/reviews",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reviews",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"repositoryId\": 1,\n  \"scope\": \"REPOSITORY\",\n  \"target\": \"\",\n  \"useAi\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/reviews"
+      }
+    },
+    {
+      "name": "GET /api/reviews/compare",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/reviews/compare?base=1&head=2"
+      }
+    },
+    {
+      "name": "GET /api/reviews/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/reviews/{{id}}"
+      }
+    },
+    {
+      "name": "POST /api/reviews/{id}/cancel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reviews/{{id}}/cancel"
+      }
+    },
+    {
+      "name": "DELETE /api/account",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/account",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/conversations/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/conversations/{{id}}"
+      }
+    },
+    {
+      "name": "DELETE /api/github/connection",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/github/connection"
+      }
+    },
+    {
+      "name": "DELETE /api/repositories/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/repositories/{{id}}"
+      }
+    },
+    {
+      "name": "DELETE /api/reviews/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reviews/{{id}}"
+      }
+    },
+    {
+      "name": "POST /api/auth/logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    }
+  ]
+}

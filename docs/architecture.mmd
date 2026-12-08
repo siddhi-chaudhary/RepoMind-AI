@@ -1,0 +1,13 @@
+flowchart LR
+  UI["Browser: static HTML, CSS, JS"] -->|session cookie + CSRF| SEC[Spring Security]
+  SEC --> C[REST controllers]
+  C --> SVC[Services]
+  SVC --> JOBS["Bounded job pool: indexing, review"]
+  JOBS --> GH["GitHub client"] --> GHAPI[(api.github.com)]
+  JOBS --> CORE["Parser, chunker, static rules"]
+  SVC --> RET["Retrieval: BM25 + cosine + RRF"]
+  RET --> AI["AiGateway (Spring AI)"] --> LLM[(LLM and embedding APIs)]
+  JOBS --> AI
+  SVC --> JPA[Spring Data JPA] --> DB[(MySQL 8, Flyway)]
+  RET --> JPA
+  JOBS --> JPA

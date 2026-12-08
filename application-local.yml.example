@@ -1,0 +1,13 @@
+# Copy to src/main/resources/application-local.yml (git-ignored) and run with SPRING_PROFILES_ACTIVE=local
+spring:
+  datasource:
+    username: repomind
+    password: change-me
+repomind:
+  encryption-key: ""   # openssl rand -base64 32
+  github:
+    client-id: ""
+    client-secret: ""
+  ai:
+    api-key: ""
+    embedding-api-key: ""
