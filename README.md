@@ -17,8 +17,9 @@ Joining an unfamiliar codebase is slow, and reviews that look at isolated snippe
 
 Without any keys: accounts, public import, indexing, explorer, lexical search, static reviews and the dashboard are designed to work. The assistant then returns excerpts only.
 
-## 3. Technology
-Java 21, Spring Boot 3.4.5 (Web, Security, Data JPA, Validation), Spring AI 1.0.0 (OpenAI-compatible client), MySQL 8, Flyway, HTML/CSS/vanilla JavaScript, JUnit 5, Mockito, H2 (tests only).
+## Technology
+
+Java 21, Spring Boot 3.4.5 (Web, Security, Data JPA, Validation), Spring AI 1.0.0 (OpenAI-compatible API client configured with Ollama), Ollama (local LLM runtime), MySQL 8, Flyway, HTML/CSS/Vanilla JavaScript, JUnit 5, Mockito, H2 (tests only).
 
 ## 4. Architecture
 ![Architecture](docs/architecture.png)
