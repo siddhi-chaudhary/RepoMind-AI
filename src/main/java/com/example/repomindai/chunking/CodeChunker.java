@@ -35,8 +35,20 @@ public final class CodeChunker {
             int end = next == null ? total : next - 1;
             int[] last = regions.isEmpty() ? null : regions.get(regions.size() - 1);
             boolean tiny = end - start + 1 < MIN_LINES;
-            if (tiny && last != null && end - last[0] + 1 <= MAX_LINES) last[1] = end;
-            else regions.add(new int[]{start, end});
+            int currentStart = start;
+
+            boolean startsAtSymbol = parsed.symbols().stream()
+                    .anyMatch(s ->
+                            (s.kind().equals("METHOD") || s.kind().equals("SECTION"))
+                                    && s.startLine() == currentStart
+                    );
+
+            if (tiny && !startsAtSymbol && last != null
+                    && end - last[0] + 1 <= MAX_LINES) {
+                last[1] = end;
+            } else {
+                regions.add(new int[]{start, end});
+            }
             start = next;
         }
         List<Chunk> out = new ArrayList<>();
@@ -44,7 +56,10 @@ public final class CodeChunker {
             for (int from = r[0]; from <= r[1]; from += MAX_LINES) {
                 int to = Math.min(r[1], from + MAX_LINES - 1);
                 String text = String.join("\n", Arrays.copyOfRange(lines, from - 1, to));
-                if (!text.isBlank()) out.add(new Chunk(text, from, to, symbolFor(parsed, from, to)));
+                if (!text.isBlank())
+                    System.out.println("CHUNK: " + from + "-" + to
+                            + " | SYMBOL: " + symbolFor(parsed, from, to));
+                    out.add(new Chunk(text, from, to, symbolFor(parsed, from, to)));
             }
         }
         return out;

@@ -165,10 +165,21 @@ public class IndexingService {
                     ParsedFile parsed = SourceParser.parse(language, content);
                     if (file == null) file = new RepositoryFile();
                     fill(file, repo.getId(), entry, language, content, parsed, commit);
+
                     current = new ArrayList<>();
-                    for (Chunk c : CodeChunker.chunk(content, parsed)) current.add(toChunk(repo.getId(), file, c));
+
+                    for (Chunk c : CodeChunker.chunk(content, parsed)) {
+                        log.info("CHUNK file={} lines={}-{} symbol={}",
+                                entry.path(),
+                                c.startLine(),
+                                c.endLine(),
+                                c.symbol());
+
+                        current.add(toChunk(repo.getId(), file, c));
+                    }
+
                 }
-                if (embed) {
+                    if (embed) {
                     try {
                         embed(current);
                     } catch (ApiException e) {

@@ -65,4 +65,63 @@ class ParsingAndChunkingTest {
         assertFalse(FileFilter.accept("Big.java", 101, 100));
         assertTrue(FileFilter.looksBinary("a\0b"));
     }
+
+
+    @Test
+    void keepsShortJavaMethodsInSeparateChunks() {
+        String source = """
+                package demo;
+                public class UserService {
+                    public void create() {
+                        save();
+                    }
+                    public void update() {
+                        modify();
+                    }
+                }
+                """;
+
+        ParsedFile parsed = SourceParser.parse(Language.JAVA, source);
+        var chunks = CodeChunker.chunk(source, parsed);
+
+        assertTrue(
+                chunks.stream().anyMatch(c -> c.symbol().equals("UserService.create")),
+                "Missing create method. Actual chunks: " + chunks
+        );
+
+        assertTrue(
+                chunks.stream().anyMatch(c -> c.symbol().equals("UserService.update")),
+                "Missing update method. Actual chunks: " + chunks
+        );
+    }
+
+    @Test
+    void preservesMethodNamesWhenLongMethodsAreSplit() {
+        StringBuilder source = new StringBuilder("""
+            package demo;
+            public class UserService {
+                public void process() {
+            """);
+
+        for (int i = 0; i < 100; i++) {
+            source.append("        int value").append(i)
+                    .append(" = ").append(i).append(";\n");
+        }
+
+        source.append("""
+                }
+            }
+            """);
+
+        String javaSource = source.toString();
+        ParsedFile parsed = SourceParser.parse(Language.JAVA, javaSource);
+        var chunks = CodeChunker.chunk(javaSource, parsed);
+
+        var methodChunks = chunks.stream()
+                .filter(c -> c.symbol().equals("UserService.process"))
+                .toList();
+
+        assertTrue(methodChunks.size() >= 2);
+    }
+
 }

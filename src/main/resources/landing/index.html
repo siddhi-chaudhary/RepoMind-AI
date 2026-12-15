@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RepoMind AI | Understand your codebase</title>
+    <meta name="description" content="RepoMind AI helps developers explore repositories, understand unfamiliar code and find meaningful answers across their projects, all in one intelligent workspace.">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="stylesheet" href="/css/landing.css">
+    <script src="/js/landing.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+    <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="RepoMind AI, back to top">RepoMind <span>AI</span></a>
+        <nav class="links" id="menu" aria-label="Primary">
+            <a href="#understand">Explore</a>
+            <a href="#search">Search</a>
+            <a href="#assistant">Assistant</a>
+            <a href="#review">Reviews</a>
+            <a href="#workflows">Workflows</a>
+        </nav>
+        <div class="nav-cta">
+            <a class="btn ghost" href="/index.html#/login">Sign in</a>
+            <a class="btn primary" href="/index.html#/register">Get started</a>
+        </div>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+    </div>
+</header>
+
+<main id="main">
+    <!-- A. Hero -->
+    <section class="hero">
+        <div class="wrap hero-in">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="dot"></span>AI-powered repository intelligence</p>
+                <h1>Understand your codebase.<br><span class="grad">Navigate complexity with clarity.</span></h1>
+                <p class="lead">RepoMind AI helps developers explore repositories, understand unfamiliar code and find meaningful answers across their projects, all in one intelligent workspace.</p>
+                <div class="cta-row">
+                    <a class="btn primary lg" href="/index.html#/register">Get started</a>
+                    <a class="btn ghost lg" href="#understand">Explore features</a>
+                </div>
+                <ul class="facts" aria-label="Highlights">
+                    <li>GitHub repositories, public or private</li>
+                    <li>Answers that point to the code</li>
+                    <li>Your repositories stay in your account</li>
+                </ul>
+            </div>
+
+            <figure class="hero-visual">
+                <div class="win" aria-hidden="true">
+                    <div class="win-bar"><i></i><i></i><i></i><span>Repository Explorer</span></div>
+                    <div class="win-body">
+                        <div class="tree">
+                            <p class="tree-h">billing-service</p>
+                            <ul>
+                                <li class="dir">src/main/java</li>
+                                <li class="dir d1">billing</li>
+                                <li class="file d2 on">InvoiceService.java</li>
+                                <li class="file d2">InvoiceController.java</li>
+                                <li class="file d2">DiscountPolicy.java</li>
+                                <li class="dir d1">payments</li>
+                                <li class="file d2">PaymentGateway.java</li>
+                                <li class="dir">src/test/java</li>
+                                <li class="file">README.md</li>
+                            </ul>
+                        </div>
+                        <div class="code">
+                            <div class="code-h">billing/InvoiceService.java</div>
+                            <pre><span class="ln"><b>24</b><span><span class="k">public</span> <span class="t">Invoice</span> <span class="f">finalizeInvoice</span>(<span class="k">long</span> id) {</span></span>
+<span class="ln hl"><b>25</b><span>    <span class="t">Invoice</span> invoice = invoices.<span class="f">findById</span>(id)</span></span>
+<span class="ln hl"><b>26</b><span>        .<span class="f">orElseThrow</span>(<span class="t">NotFoundException</span>::<span class="k">new</span>);</span></span>
+<span class="ln hl"><b>27</b><span>    invoice.<span class="f">applyDiscounts</span>(discountPolicy);</span></span>
+<span class="ln"><b>28</b><span>    invoice.<span class="f">lock</span>();</span></span>
+<span class="ln"><b>29</b><span>    <span class="k">return</span> invoices.<span class="f">save</span>(invoice);</span></span>
+<span class="ln"><b>30</b><span>}</span></span></pre>
+                        </div>
+                    </div>
+                    <div class="chat">
+                        <p class="q"><span>You</span>Where is an invoice finalized, and are discounts applied first?</p>
+                        <p class="a"><span>RepoMind AI</span>Invoices are finalized in <code>finalizeInvoice</code>. Discounts are applied before the invoice is locked <em class="cite">S1</em></p>
+                        <p class="src"><em class="cite">S1</em> billing/InvoiceService.java · lines 24-30</p>
+                    </div>
+                </div>
+                <figcaption>Illustrative preview with sample code</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- B. Understand your codebase -->
+    <section class="sec" id="understand">
+        <div class="wrap split">
+            <div class="copy reveal">
+                <p class="kicker">Explore</p>
+                <h2>Understand your codebase, even one you have never seen</h2>
+                <p>Open a project and see its shape at once: folders, files and the languages it is written in. Read any file with line numbers and jump straight to the part that matters, instead of wandering through directories hoping to find it.</p>
+                <ul class="ticks">
+                    <li>Browse the full file tree of an indexed repository</li>
+                    <li>Read source with line numbers and highlighted references</li>
+                    <li>See which languages make up a project at a glance</li>
+                </ul>
+            </div>
+            <figure class="panel reveal" aria-hidden="true">
+                <p class="panel-h">Languages in this repository</p>
+                <div class="lang"><span>Java</span><i style="--w:92%"></i><b>100</b></div>
+                <div class="lang"><span>JavaScript</span><i style="--w:18%"></i><b>15</b></div>
+                <div class="lang"><span>XML</span><i style="--w:6%"></i><b>3</b></div>
+                <div class="lang"><span>SQL</span><i style="--w:3%"></i><b>1</b></div>
+                <div class="lang"><span>Markdown</span><i style="--w:3%"></i><b>1</b></div>
+                <div class="panel-note">Sample figures for illustration</div>
+            </figure>
+        </div>
+    </section>
+
+    <!-- C. Find what matters -->
+    <section class="sec alt" id="search">
+        <div class="wrap split flip">
+            <figure class="panel reveal" aria-hidden="true">
+                <div class="searchbox"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>where are invoices finalized</span></div>
+                <div class="chips"><span>Language: Java</span><span>Path: billing/</span></div>
+                <div class="hit"><p class="hit-p">billing/InvoiceService.java <em>24-30</em></p><p class="hit-s">finalizeInvoice(long id) { Invoice invoice = invoices.findById(id) ...</p></div>
+                <div class="hit"><p class="hit-p">billing/InvoiceController.java <em>41-52</em></p><p class="hit-s">POST /invoices/{id}/finalize calls the service and returns the locked invoice</p></div>
+                <div class="hit"><p class="hit-p">docs/billing.md <em>8-15</em></p><p class="hit-s">An invoice becomes read only once it is finalized</p></div>
+            </figure>
+            <div class="copy reveal">
+                <p class="kicker">Search</p>
+                <h2>Find what matters, not just what matches</h2>
+                <p>Look up a class by name, or describe what you are after in plain words. RepoMind AI searches across the whole repository and shows you the exact file and lines, so you spend your time reading the right code.</p>
+                <ul class="ticks">
+                    <li>Search by exact name or by what the code does</li>
+                    <li>Narrow results by language or folder</li>
+                    <li>Open any result straight in the source viewer</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- D + E. Assistant and citations -->
+    <section class="sec" id="assistant">
+        <div class="wrap">
+            <div class="head reveal">
+                <p class="kicker">AI Assistant</p>
+                <h2>Ask questions. Understand the answers.</h2>
+                <p>Ask about a repository in everyday language and get an answer grounded in its own code, with the sources right next to it, so you can check it instead of taking it on trust.</p>
+            </div>
+            <div class="two">
+                <figure class="panel chatpanel reveal" aria-hidden="true">
+                    <p class="bubble you">How does an invoice get locked after discounts?</p>
+                    <p class="bubble bot">Discounts are applied first, then the invoice is locked and saved <em class="cite">S1</em>. The controller only forwards the request to that service <em class="cite">S2</em></p>
+                    <div class="sources">
+                        <p class="panel-h">Sources</p>
+                        <p><em class="cite">S1</em><span>billing/InvoiceService.java</span><b>24-30</b></p>
+                        <p><em class="cite">S2</em><span>billing/InvoiceController.java</span><b>41-52</b></p>
+                    </div>
+                </figure>
+                <div class="cards">
+                    <article class="card reveal">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+                        <h3>Answers that show their work</h3>
+                        <p>Each statement points to the file and lines behind it. Click a source to open the code and verify it yourself.</p>
+                    </article>
+                    <article class="card reveal">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3 3 7v5c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+                        <h3>Honest about uncertainty</h3>
+                        <p>If an answer cannot be tied to the code, it is clearly flagged as unverified, and the excerpts it was given are listed for you.</p>
+                    </article>
+                    <article class="card reveal">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>
+                        <h3>Ask about one file</h3>
+                        <p>Open the assistant from any file in the explorer and keep the conversation focused on it. Your earlier conversations are saved.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="sec alt" id="review">
+        <div class="wrap split flip">
+            <figure class="panel reveal" aria-hidden="true">
+                <p class="panel-h">Review findings</p>
+                <div class="finding"><span class="sev crit">Critical</span><div><p class="f-t">Hard-coded secret</p><p class="f-p">config/PaymentSettings.java · line 18</p></div></div>
+                <div class="finding"><span class="sev high">High</span><div><p class="f-t">SQL built by string concatenation</p><p class="f-p">billing/InvoiceRepository.java · line 63</p></div></div>
+                <div class="finding"><span class="sev med">Medium</span><div><p class="f-t">Empty catch block</p><p class="f-p">payments/PaymentGateway.java · line 112 <em>Potential</em></p></div></div>
+                <div class="panel-note">Sample findings for illustration</div>
+            </figure>
+            <div class="copy reveal">
+                <p class="kicker">Reviews</p>
+                <h2>Review code with the context around it</h2>
+                <p>Run a review on a whole repository, a branch, a folder, a single file, a commit or a pull request. Findings are ranked by severity and tied to the exact lines, and you can keep a history and compare reviews over time.</p>
+                <ul class="ticks">
+                    <li>Built-in checks for common problems, with optional AI analysis</li>
+                    <li>AI findings are always marked as potential, never as fact</li>
+                    <li>Track progress with review history and comparison</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- F. Workflows -->
+    <section class="sec" id="workflows">
+        <div class="wrap">
+            <div class="head reveal">
+                <p class="kicker">Workflows</p>
+                <h2>Designed for real developer workflows</h2>
+                <p>From your first day on a project to the pull request you review on Friday.</p>
+            </div>
+            <div class="wf">
+                <article class="card reveal"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><h3>Join an unfamiliar project</h3><p>Get your bearings faster by asking how the pieces of the project fit together.</p></article>
+                <article class="card reveal"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Explore existing code</h3><p>Walk the file tree, open files and read them with line numbers.</p></article>
+                <article class="card reveal"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h3>Find implementation details</h3><p>Go from a vague idea to the exact method and line range that does the work.</p></article>
+                <article class="card reveal"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 2-12 4.5"/></svg><h3>Prepare for a review</h3><p>Understand a pull request in context, then review it for severity-ranked findings.</p></article>
+                <article class="card reveal"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg><h3>Navigate complex codebases</h3><p>Stay oriented in large projects with search, sources and saved conversations in one place.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. One workspace -->
+    <section class="sec alt" id="workspace">
+        <div class="wrap">
+            <div class="head reveal">
+                <p class="kicker">One workspace</p>
+                <h2>One workspace for repository understanding</h2>
+                <p>Exploring, searching, asking and reviewing normally live in different tools. RepoMind AI keeps them together, so every answer is one click from the code behind it.</p>
+            </div>
+            <ol class="flow">
+                <li class="reveal"><b>1</b><h3>Connect</h3><p>Sign in with an account and optionally connect GitHub.</p></li>
+                <li class="reveal"><b>2</b><h3>Import</h3><p>Bring in a public or private repository and choose a branch.</p></li>
+                <li class="reveal"><b>3</b><h3>Explore</h3><p>Browse files and search across the whole project.</p></li>
+                <li class="reveal"><b>4</b><h3>Ask</h3><p>Question the code and follow the sources.</p></li>
+                <li class="reveal"><b>5</b><h3>Review</h3><p>Check changes and track findings over time.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- H. Final CTA -->
+    <section class="sec final">
+        <div class="wrap">
+            <div class="cta reveal">
+                <h2>Bring clarity to your next codebase</h2>
+                <p>Create an account, import a repository and ask your first question.</p>
+                <div class="cta-row center">
+                    <a class="btn primary lg" href="/index.html#/register">Get started</a>
+                    <a class="btn ghost lg" href="/index.html#/login">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-in">
+        <a class="brand" href="#top">RepoMind <span>AI</span></a>
+        <nav aria-label="Footer">
+            <a href="#understand">Explore</a>
+            <a href="/index.html#/login">Sign in</a>
+            <a href="/index.html#/register">Create account</a>
+            <a href="/index.html#/dashboard">Open dashboard</a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> RepoMind AI</p>
+    </div>
+</footer>
+</body>
+</html>

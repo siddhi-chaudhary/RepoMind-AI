@@ -1,7 +1,6 @@
 # RepoMind AI
 AI-powered code review and repository intelligence, built with Java 21 and Spring Boot.
 
-> **Status:** Build successful with JDK 21; application startup verified using the local profile. Some end-to-end functionality and integration scenarios remain to be verified. See [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## 1. Introduction and problem
 Joining an unfamiliar codebase is slow, and reviews that look at isolated snippets miss context. RepoMind imports a GitHub repository, indexes it, lets you search and question it with source citations, and reviews it with deterministic rules plus optional AI analysis.
